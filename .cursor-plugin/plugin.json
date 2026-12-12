@@ -1,0 +1,30 @@
+{
+  "name": "vigebit-deploy",
+  "displayName": "Vigebit Deploy",
+  "version": "1.0.0",
+  "description": "Deploy Next.js, Vite, and static web apps to Vigebit with local Artifact-First builds, PostgreSQL & VibeDB, VibeAuth, encrypted .vault secrets, and instant rollbacks.",
+  "author": {
+    "name": "Vigebit",
+    "email": "support@vigebit.com",
+    "url": "https://vigebit.com"
+  },
+  "homepage": "https://vigebit.com/guide/mcp",
+  "repository": "https://github.com/mvtctn/vigebit-cursor-plugin",
+  "license": "MIT",
+  "keywords": [
+    "vigebit",
+    "vibegit",
+    "deploy",
+    "hosting",
+    "nextjs",
+    "vite",
+    "postgresql",
+    "vibedb",
+    "vibeauth",
+    "vault",
+    "mcp",
+    "paas",
+    "rollback"
+  ],
+  "logo": "assets/logo.svg"
+}

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" fill="none" role="img" aria-label="Vigebit Deploy">
+  <title>Vigebit Deploy</title>
+  <style>
+    .vg-ink { fill: #0A0A0A; }
+    .vg-stroke { stroke: #0A0A0A; }
+    @media (prefers-color-scheme: dark) {
+      .vg-ink { fill: #FFFFFF; }
+      .vg-stroke { stroke: #FFFFFF; }
+    }
+  </style>
+  <defs>
+    <mask id="vg-merge-cutouts" maskUnits="userSpaceOnUse" x="0" y="0" width="256" height="256">
+      <rect x="0" y="0" width="256" height="256" fill="#FFFFFF"/>
+      <g transform="translate(6.4 3.55) scale(3.8)">
+        <circle cx="48" cy="16" r="4" fill="#000000"/>
+        <circle cx="32" cy="48" r="14" fill="#000000"/>
+      </g>
+    </mask>
+  </defs>
+  <g mask="url(#vg-merge-cutouts)">
+    <g transform="translate(6.4 3.55) scale(3.8)">
+      <path class="vg-stroke" d="M16 16 L32 46 L48 16" fill="none" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle class="vg-ink" cx="16" cy="16" r="9"/>
+      <circle class="vg-ink" cx="48" cy="16" r="9"/>
+    </g>
+  </g>
+  <g transform="translate(6.4 3.55) scale(3.8)">
+    <circle class="vg-ink" cx="32" cy="48" r="10.5"/>
+  </g>
+</svg>

@@ -1,0 +1,15 @@
+---
+description: "Best practices and safety guardrails when building, configuring, and deploying web apps to Vigebit (Next.js standalone, Vite, static HTML, PostgreSQL, VibeDB, VibeAuth, .vault secrets)"
+alwaysApply: false
+---
+
+# Vigebit Deploy Guardrails
+
+Apply these rules whenever building, configuring, or deploying applications on Vigebit (`vigebit.com`):
+
+- **Artifact-First Local Builds:** Build locally (`npm run build`) and keep deployable bundles under **35 MB**. For Next.js apps, enable `output: 'standalone'`, never hardcode port `3000`, and do not use `export const runtime = 'edge'` or Vercel-proprietary runtime SDKs.
+- **Zero-Leak Secrets:** Never hardcode API keys, tokens, or `DATABASE_URL` in source code or place secrets in `NEXT_PUBLIC_*` / `VITE_*` variables. Store runtime secrets in `.vault` via `vibegit_env_set` and route secret-bearing browser API calls through `window.VibeDB.proxy(...)` with `{{YOUR_API_KEY}}` placeholders.
+- **Safe Authentication:** Never ask users to paste Vigebit passwords or session tokens into chat. Direct unauthenticated users to run `npx vigebit login --web`.
+- **Idempotent Database Migrations:** Every `.sql` file must be safe to re-run (`CREATE TABLE IF NOT EXISTS`, `ALTER TABLE ... ADD COLUMN IF NOT EXISTS`, `INSERT ... ON CONFLICT DO NOTHING`). Read `vibegit_db_schema` before modifying database code.
+- **Explicit Confirmation for Destructive Operations:** Always obtain explicit user confirmation before running `vibegit_rollback`, passing `confirmDestructive: true` to `vibegit_db_query` / `vibegit_db_rows`, or deploying with `--force-sql`.
+- **Preflight Before Deploy:** Run `vibegit_doctor` before `vibegit_deploy`, inspect `vibegit_last_error` on failure, and verify live HTTP 200 via `vibegit_app_status` before reporting completion.
