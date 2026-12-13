@@ -80,3 +80,7 @@ back to `npx vigebit <command>` (or `vgit <command>`) if needed.
 - **Collaborator deploys:** When deploying to another owner's app as an invited
   `maintainer`, link first via `npx vigebit init <owner> <app-slug>`, then
   deploy.
+- **3-Tier Hybrid Build (`--docker`, BYO-CI & Team Guards):**
+  - If the project uses native addons (`sharp`, `prisma`, `bcrypt`, `better-sqlite3`) on Windows/macOS, run `npx vigebit doctor --fix` (11 checks incl. Prisma `binaryTargets`) or build in a Linux container via `npx vigebit deploy --docker`.
+  - For teams or monorepos, generate a Node 22 GitHub Actions workflow (concurrency lock + PR preview) via `npx vigebit init <user> <app> <dir> --ci`.
+  - If deploy returns `403 CI_ONLY_PRODUCTION` or `400 GIT_COMMIT_REQUIRED`, commit cleanly and push via GitHub Actions (or use `--preview` for local review links).
